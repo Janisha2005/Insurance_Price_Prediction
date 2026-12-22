@@ -1,6 +1,7 @@
 import streamlit as st
 import pickle
 import numpy as np
+from pathlib import Path
 
 # Load the trained model
 with open("Insurance_Model.pkl", "rb") as f:
@@ -24,5 +25,5 @@ if st.button("Predict Insurance Cost"):
     prediction = model.predict(input_data)
 
     st.subheader("Predicted Insurance Cost:")
-    st.write(f"₹{prediction[0]:,.2f}")
+    st.write(f"₹{prediction:,.2f}")
 
