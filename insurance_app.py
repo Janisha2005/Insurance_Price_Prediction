@@ -2,7 +2,7 @@ from pathlib import Path
 
 import numpy as np
 import streamlit as st
-import joblib
+import pickle
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "Insurance_Model.pkl"
@@ -18,7 +18,8 @@ def load_model():
         )
         st.stop()
     try:
-        return joblib.load(MODEL_PATH)
+        with MODEL_PATH.open('rb') as model_file:
+            return pickle.load(model_file)
     except Exception as exc:
         st.error(
             f"Unable to load the model ({type(exc).__name__}). "
