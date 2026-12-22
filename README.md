@@ -26,7 +26,7 @@ The app now reports a clear message when the model file is missing or incompatib
 ## Model and data limitations
 
 - Confirm feature definitions, ordering, units, and target currency against the source dataset before interpreting predictions.
-- The notebook's preprocessing and model validation should be reviewed before treating the reported test metrics as reliable.
+- The notebook filters outliers using the full dataset before the train/test split. This exposes the holdout data to preprocessing decisions and should be corrected before treating the reported test metrics as reliable.
 - The app does not provide insurance quotes, underwriting recommendations, or financial advice.
 - The serialized model must be generated from the same five input features in the same order as the app.
 
