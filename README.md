@@ -1,25 +1,49 @@
-# 🏥 Insurance_Price_Prediction
+# Insurance Cost Prediction
 
-A Streamlit web application that predicts insurance claim costs based on user-provided inputs such as the number of children, past claims, consultations, hospital expenses, and annual salary. The underlying model is trained using machine learning techniques.
+A Streamlit machine-learning application that estimates insurance-related costs from user-provided inputs. The repository includes a data-analysis and model-training notebook, a Streamlit interface, and a serialized model file.
 
-## 📂 Project Structure
+## Application inputs
 
-- ├── insurance_app.py # Streamlit app script
-- ├── insurance_data.ipynb # Data analysis and model training notebook
-- ├── Insurance_Model.pkl # Trained machine learning model (required)
-- └── README.md # Project documentation
+The interface accepts insurance-related attributes including:
 
-## 🚀 Features
+- Number of children
+- Previous claim amount
+- Number of consultations
+- Hospital expenditure
+- Annual salary
 
-- Interactive UI to input parameters like:
-  - Number of children
-  - Previous claim amount
-  - Number of past consultations
-  - Hospital expenditure
-  - Annual salary
-- Real-time prediction of insurance claim costs
-- Easy-to-deploy Streamlit interface
+The exact meaning and units of each feature should be checked against the dataset and notebook before interpreting a prediction.
 
-## 🧠 Model
+## Project files
 
-The model is trained using a dataset of insurance-related features. It is serialized using `pickle` and loaded in the Streamlit app for inference.
+- `insurance_app.py` — Streamlit application.
+- `insurance_data.ipynb` — data analysis and model training notebook.
+- `Insurance_Model.pkl` — trained model required by the application.
+
+## Technology
+
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- Streamlit
+- Pickle for model serialization
+
+## Run locally
+
+1. Clone the repository.
+2. Create and activate a virtual environment.
+3. Install the project's dependencies. Add a `requirements.txt` if one is not already present.
+4. Confirm `Insurance_Model.pkl` is available at the path expected by `insurance_app.py`.
+5. Start the app:
+
+```bash
+streamlit run insurance_app.py
+```
+
+## Model evaluation and limitations
+
+Review the notebook for the selected estimator, preprocessing, train/test split, and evaluation metrics. Do not use the predicted value as a real insurance quote or underwriting decision. Model performance depends on the source data, feature definitions, and validation method.
+
+## Author
+
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha) · [Portfolio](https://janisha2005.github.io/Janisha-S-Portfolio/)
