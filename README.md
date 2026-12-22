@@ -1,48 +1,64 @@
-# Insurance Cost Prediction
+# Insurance Claim Cost Prediction
 
-A Streamlit machine-learning application that estimates insurance-related costs from user-provided inputs. The repository includes a data-analysis and model-training notebook, a Streamlit interface, and a serialized model file.
+A regression project that explores prediction of insurance-related costs from customer and claim-history variables. The repository contains a Jupyter notebook for data analysis/model training and a Streamlit interface for entering feature values and requesting a prediction.
+
+## Project objective
+
+Demonstrate a supervised learning workflow for estimating a target insurance-cost value from a small set of structured inputs. This is an educational prototype; it is not an insurer-approved pricing or claims assessment tool.
 
 ## Application inputs
 
-The interface accepts insurance-related attributes including:
+The current Streamlit application accepts:
 
-- Number of children
-- Previous claim amount
-- Number of consultations
-- Hospital expenditure
-- Annual salary
+| Input | App label / unit |
+|---|---|
+| Number of children | Count |
+| Previous claim amount | US dollars ($) |
+| Number of past consultations | Count |
+| Hospital expenditure | US dollars ($) |
+| Annual salary | Indian rupees (₹) |
 
-The exact meaning and units of each feature should be checked against the dataset and notebook before interpreting a prediction.
+The app displays the predicted output with a rupee symbol. However, the inputs mix USD and INR labels. The dataset's actual units and the target variable's currency must be confirmed from the source data and notebook before interpreting any prediction. The displayed currency symbol alone does not perform currency conversion.
 
-## Project files
+## Repository files
 
-- `insurance_app.py` — Streamlit application.
-- `insurance_data.ipynb` — data analysis and model training notebook.
-- `Insurance_Model.pkl` — trained model required by the application.
+- `insurance_data.ipynb` — data inspection, analysis, model training, and evaluation workflow.
+- `insurance_app.py` — Streamlit prediction interface.
+- `Insurance_Model.pkl` — model file expected by the application; it is not present in the current repository snapshot.
 
 ## Technology
 
 - Python
-- Pandas and NumPy
+- NumPy and Pandas
 - Scikit-learn
 - Streamlit
-- Pickle for model serialization
+- Pickle model serialization
+- Jupyter Notebook
 
 ## Run locally
 
 1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install the project's dependencies. Add a `requirements.txt` if one is not already present.
-4. Confirm `Insurance_Model.pkl` is available at the path expected by `insurance_app.py`.
-5. Start the app:
+2. Create and activate a Python virtual environment.
+3. Install the packages required by the notebook and app, including `streamlit`, `numpy`, `pandas`, and `scikit-learn`.
+4. Run the notebook to reproduce training and export a compatible model to `Insurance_Model.pkl`.
+5. Start the interface:
 
 ```bash
 streamlit run insurance_app.py
 ```
 
-## Model evaluation and limitations
+A fresh clone cannot currently run the prediction app because the expected model artifact is not committed. The model must be generated using the same feature order and preprocessing expected by the application.
 
-Review the notebook for the selected estimator, preprocessing, train/test split, and evaluation metrics. Do not use the predicted value as a real insurance quote or underwriting decision. Model performance depends on the source data, feature definitions, and validation method.
+## Model evaluation
+
+Use the notebook's held-out evaluation results when reporting model performance. The evaluation should be checked for data leakage, particularly any outlier filtering or preprocessing performed before the train/test split. This README does not assert a performance metric that has not been independently reproduced from the current repository state.
+
+## Limitations and responsible use
+
+- The exact dataset provenance, target definition, and currency/unit conventions should be documented before interpreting predictions.
+- The current input labels mix USD and INR; resolve this inconsistency before presenting the app as a reliable calculator.
+- Predictions depend on the training data and must not be treated as actual insurance quotes, claim approvals, or underwriting decisions.
+- The repository does not demonstrate production deployment, insurer integration, or validation on current insurance data.
 
 ## Author
 
