@@ -1,48 +1,46 @@
-# Insurance Cost Prediction
+# Insurance Claim Cost Prediction
 
-A Streamlit machine-learning application that estimates insurance-related costs from user-provided inputs. The repository includes a data-analysis and model-training notebook, a Streamlit interface, and a serialized model file.
-
-## Application inputs
-
-The interface accepts insurance-related attributes including:
-
-- Number of children
-- Previous claim amount
-- Number of consultations
-- Hospital expenditure
-- Annual salary
-
-The exact meaning and units of each feature should be checked against the dataset and notebook before interpreting a prediction.
+A Streamlit regression prototype that estimates insurance claim charges from five user-entered variables. The notebook explores a tabular insurance dataset, fits regression models, evaluates a Gradient Boosting Regressor, and serializes the fitted model for the app.
 
 ## Project files
 
-- `insurance_app.py` — Streamlit application.
-- `insurance_data.ipynb` — data analysis and model training notebook.
-- `Insurance_Model.pkl` — trained model required by the application.
+- `insurance_data.ipynb` — exploratory analysis, preprocessing, model training, evaluation, and model serialization.
+- `insurance_app.py` — Streamlit prediction interface.
+- `dataset/new_insurance_data.csv` — expected notebook input path. This dataset is not included in the current repository snapshot.
+- `Insurance_Model.pkl` — generated model artifact. It is not included in the current repository snapshot.
 
-## Technology
+## Local setup
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Streamlit
-- Pickle for model serialization
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-## Run locally
-
-1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install the project's dependencies. Add a `requirements.txt` if one is not already present.
-4. Confirm `Insurance_Model.pkl` is available at the path expected by `insurance_app.py`.
-5. Start the app:
+To reproduce the model, place the permitted source dataset at `dataset/new_insurance_data.csv`, run the notebook from top to bottom, and confirm that the final training cells create `Insurance_Model.pkl` in the repository root. Then run:
 
 ```bash
 streamlit run insurance_app.py
 ```
 
-## Model evaluation and limitations
+The app now reports a clear setup error if the model artifact is missing or cannot be loaded.
 
-Review the notebook for the selected estimator, preprocessing, train/test split, and evaluation metrics. Do not use the predicted value as a real insurance quote or underwriting decision. Model performance depends on the source data, feature definitions, and validation method.
+## Method
+
+The notebook evaluates Linear Regression and Gradient Boosting Regression. The final serialization cell saves the Gradient Boosting model. The app accepts the five feature values in the order expected by the training notebook and displays a predicted charge in INR.
+
+## Limitations
+
+- The source dataset and trained model artifact are not committed, so the full workflow cannot currently be reproduced from this repository alone.
+- Confirm the notebook's final feature names and order against the app's five inputs before relying on predictions.
+- The notebook's outlier filtering and feature selection should be reviewed for data leakage and reproducibility; no independent validation is claimed here.
+- Predictions are estimates from a project model, not insurer quotes, underwriting decisions, or financial advice.
+- Do not load pickle files from untrusted sources.
+
+## Technology
+
+Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Statsmodels, Streamlit, and Pickle.
 
 ## Author
 
